@@ -8,7 +8,7 @@ const { JWT_SECRET } = require('../middleware/auth');
  */
 async function register(req, res) {
   try {
-    const { name, email, phone, student_staff_id, password, confirmPassword, role } = req.body;
+    const { name, email, phone, student_staff_id, password, confirmPassword } = req.body;
 
     // 1. Validation
     if (!name || !email || !phone || !student_staff_id || !password) {
@@ -27,7 +27,7 @@ async function register(req, res) {
 
     // 3. Hash password
     const password_hash = await bcrypt.hash(password, 10);
-    const assignedRole = (role && ['USER', 'STAFF', 'ADMIN'].includes(role.toUpperCase())) ? role.toUpperCase() : 'USER';
+    const assignedRole = 'USER';
 
     // 4. Save to Database
     const result = await query(`

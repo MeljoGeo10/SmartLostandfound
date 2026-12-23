@@ -1,6 +1,10 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_smart_lost_found_jwt_token_key_2026_bca_project';
+const JWT_SECRET = process.env.JWT_SECRET || (process.env.NODE_ENV === 'production' ? null : 'local-development-jwt-secret');
+
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set when NODE_ENV is production.');
+}
 
 /**
  * Middleware to verify JWT token in Authorization header

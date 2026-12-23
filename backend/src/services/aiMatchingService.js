@@ -1,22 +1,24 @@
 const axios = require('axios');
 const { query } = require('../config/db');
 
-const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:5001';
+const AI_SERVICE_URL = process.env.AI_SERVICE_URL || (process.env.NODE_ENV === 'production' ? null : 'http://localhost:5001');
 
 /**
  * Calculates match between a single lost item and found item via Python service or Node fallback
  */
 async function calculateMatchPair(lostItem, foundItem) {
-  try {
-    const response = await axios.post(`${AI_SERVICE_URL}/match`, {
-      lost_item: lostItem,
-      found_item: foundItem
-    }, { timeout: 3000 });
-    if (response.data && response.data.success) {
-      return response.data.match;
+  if (AI_SERVICE_URL) {
+    try {
+      const response = await axios.post(`${AI_SERVICE_URL}/match`, {
+        lost_item: lostItem,
+        found_item: foundItem
+      }, { timeout: 3000 });
+      if (response.data && response.data.success) {
+        return response.data.match;
+      }
+    } catch (err) {
+      console.log('⚠️ Python AI service unreachable, executing Node.js matching engine fallback...');
     }
-  } catch (err) {
-    console.log('⚠️ Python AI service unreachable, executing Node.js matching engine fallback...');
   }
   return runNodeMatchingFallback(lostItem, foundItem);
 }

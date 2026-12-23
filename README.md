@@ -88,6 +88,17 @@ npm install
 npm run dev      # Starts React Vite dev server on http://localhost:3000
 ```
 
+## 🌐 Public Portfolio Demo (Render)
+
+The repository includes a Render Blueprint (`render.yaml`) for a one-service demo deployment:
+
+1. Sign in to [Render](https://dashboard.render.com/).
+2. Select **New +** → **Blueprint** and connect `MeljoGeo10/SmartLostandfound`.
+3. Review the `smartlostandfound-demo` service and select **Apply**.
+4. When the service is live, open its `onrender.com` URL. The seeded demo accounts above can be used to explore the app.
+
+The deployment builds the React frontend and serves it from the Node.js API. It uses the Node.js matching fallback; the Python AI service remains available for local runs. Render's free web service sleeps after inactivity and has ephemeral storage, so demo database changes and uploaded files can be cleared when it sleeps or redeploys. Use only the seeded sample data—do not enter real personal or lost-item information.
+
 ---
 
 ## 🗄️ Database Schema Summary
