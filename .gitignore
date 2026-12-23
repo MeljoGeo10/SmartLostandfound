@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.py[cod]
+chrome_temp_profile/
+frontend/dist/
+/backend/data/*.db
+/backend/uploads/
+~$*

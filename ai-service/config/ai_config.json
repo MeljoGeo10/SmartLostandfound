@@ -1,0 +1,20 @@
+{
+  "weights": {
+    "category": 0.20,
+    "text_name": 0.15,
+    "text_description": 0.20,
+    "color": 0.10,
+    "brand_model": 0.10,
+    "location": 0.10,
+    "date": 0.05,
+    "image": 0.10
+  },
+  "thresholds": {
+    "strong_match": 90.0,
+    "possible_match": 70.0
+  },
+  "priority_boost": {
+    "urgent_processing": true,
+    "urgent_sort_order": 1
+  }
+}
