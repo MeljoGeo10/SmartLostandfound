@@ -2,6 +2,8 @@
 
 An AI-powered full-stack web application designed for college and university campuses to streamline lost item reporting, found item turn-ins, weighted similarity matching, ownership verification, and item recovery management.
 
+**Live portfolio demo:** https://smartlostandfound-demo-muii.onrender.com
+
 ---
 
 ## 🚀 Key Features
